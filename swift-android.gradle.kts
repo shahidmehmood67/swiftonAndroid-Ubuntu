@@ -4,6 +4,7 @@
 import org.gradle.api.tasks.Copy
 import org.gradle.api.tasks.Exec
 import org.gradle.api.file.DuplicatesStrategy
+import kotlin.unaryMinus
 
 // Configuration class for Swift builds
 data class SwiftConfig(
@@ -13,7 +14,7 @@ data class SwiftConfig(
     var releaseAbiFilters: Set<String> = setOf("arm64-v8a", "armeabi-v7a", "x86_64"),
     var releaseExtraBuildFlags: List<String> = emptyList(),
     var swiftlyPath: String? = "/home/shahid/.local/share/swiftly/bin/swiftly", // Optional custom swiftly path
-    var swiftSDKPath: String? = "/home/shahid/.local/share/swiftly/toolchains/main-snapshot-2025-10-16/usr", // Optional custom Swift SDK path
+    var swiftSDKPath: String? = "/home/shahid/.swiftpm/swift-sdks", // Optional custom Swift SDK path
     var swiftVersion: String = "main-snapshot-2025-10-16", // Swift version
     var androidSdkVersion: String = "DEVELOPMENT-SNAPSHOT-2025-10-16-a-android-0.1" // SDK version
 )
@@ -93,7 +94,9 @@ fun getSwiftSDKPath(): String {
     // Try to find Swift SDK in common locations
     val homeDir = System.getProperty("user.home")
     val possiblePaths = listOf(
-        "$homeDir/Library/org.swift.swiftpm/swift-sdks/",
+        "/home/shahid/.swiftpm/swift-sdks/",
+        "$homeDir/shahid/.swiftpm/swift-sdks/",
+        "$homeDir/shahid/org.swift.swiftpm/swift-sdks/",
         "$homeDir/.config/swiftpm/swift-sdks/",
         "$homeDir/.swiftpm/swift-sdks/",
         "/root/.swiftpm/swift-sdks/"
